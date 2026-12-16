@@ -686,7 +686,7 @@ static MulsAndBias low_bias_precision_channels() {
 }
 
 TEST(group_output_transforms, Test_OT_int8_bias_low_precision) {
-  for (nn_vlmul_shr_t shr : {VLMUL_SHR_XS3A, VLMUL_SHR_VX4A}) {
+  for (nn_vlmul_shr_t shr : {VLMUL_SHR_XS3A, VLMUL_SHR_VX4B}) {
     MulsAndBias mb = low_bias_precision_channels();
     auto qp = OutputTransformFnInt8_Group::Quantizer().quantise_activation(mb, shr, false);
     double error = OutputTransformFnInt8::get_quant_error(mb, qp, shr, true);
@@ -695,7 +695,7 @@ TEST(group_output_transforms, Test_OT_int8_bias_low_precision) {
 }
 
 TEST(group_output_transforms, Test_OT_int8_channelwise_bias_low_precision) {
-  for (nn_vlmul_shr_t shr : {VLMUL_SHR_XS3A, VLMUL_SHR_VX4A}) {
+  for (nn_vlmul_shr_t shr : {VLMUL_SHR_XS3A, VLMUL_SHR_VX4B}) {
     MulsAndBias mb = low_bias_precision_channels();
     auto qp = OutputTransformFnInt8_Channelwise::Quantizer().quantise_activation(mb, shr, false);
     double error = OutputTransformFnInt8_Channelwise::get_quant_error(mb, qp, shr, true);
@@ -727,7 +727,7 @@ static double group_mean_signed_error(MulsAndBias &mb,
 // half of them round up by half an LSB. That rounding drift is 0.25 output LSB at B == 0, not the
 // 2^-(vlmul_shr + 1) of uniformly spread products, and the bias has to remove it.
 TEST(group_output_transforms, Test_OT_int8_bias_left_shifted_accu) {
-  for (nn_vlmul_shr_t shr : {VLMUL_SHR_XS3A, VLMUL_SHR_VX4A}) {
+  for (nn_vlmul_shr_t shr : {VLMUL_SHR_XS3A, VLMUL_SHR_VX4B}) {
     MulsAndBias mb;
     for (int ch = 0; ch < 16; ++ch) {
       int32_t accu_min = 4300 + 230 * ch;
@@ -764,7 +764,7 @@ static MulsAndBias zero_multiplier_channels(bool with_product) {
 }
 
 TEST(group_output_transforms, Test_OT_int8_zero_multiplier) {
-  for (nn_vlmul_shr_t shr : {VLMUL_SHR_XS3A, VLMUL_SHR_VX4A}) {
+  for (nn_vlmul_shr_t shr : {VLMUL_SHR_XS3A, VLMUL_SHR_VX4B}) {
     for (bool with_product : {false, true}) {
       MulsAndBias mb = zero_multiplier_channels(with_product);
       auto qg = OutputTransformFnInt8_Group::Quantizer().quantise_activation(mb, shr, false);
@@ -797,7 +797,7 @@ TEST(group_output_transforms, Test_OT_int8_zero_multiplier) {
 // product rounds the same way and the mean rounding drift misplaces its bias by about half a bias
 // LSB: 2 output LSBs at B == -2.
 TEST(group_output_transforms, Test_OT_int8_bias_narrow_range) {
-  for (nn_vlmul_shr_t shr : {VLMUL_SHR_XS3A, VLMUL_SHR_VX4A}) {
+  for (nn_vlmul_shr_t shr : {VLMUL_SHR_XS3A, VLMUL_SHR_VX4B}) {
     MulsAndBias mb;
     mb.push_back(OutputTransformFn::ActivationParams(189.44601749396065, -0.0026232995180676013,
                                                      47523, 47532));
@@ -832,7 +832,7 @@ TEST(group_output_transforms, Test_OT_int8_single_accumulator_channels) {
                {10.4, 0.5, 7, 7, 14},
                {100.0, 1.0, 1000, 2000, 127},
                {-50.0, -1.0, 500, 600, -128}};
-  for (nn_vlmul_shr_t shr : {VLMUL_SHR_XS3A, VLMUL_SHR_VX4A}) {
+  for (nn_vlmul_shr_t shr : {VLMUL_SHR_XS3A, VLMUL_SHR_VX4B}) {
     MulsAndBias mb;
     for (auto &c : cases)
       mb.push_back(OutputTransformFn::ActivationParams(c.bias, c.multiplier, c.accu_min, c.accu_max));
