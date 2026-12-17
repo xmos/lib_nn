@@ -11,7 +11,7 @@ void set_target(void) {
 #if defined(__XS3A__)
   SetNNTargetArch(TARGET_ARCH_XS3A);
 #elif defined(__riscv_xxcore)
-  SetNNTargetArch(TARGET_ARCH_VX4A);
+  SetNNTargetArch(TARGET_ARCH_VX4B);
 #else
   SetNNTargetArch(TARGET_ARCH_XS3A);
 #endif

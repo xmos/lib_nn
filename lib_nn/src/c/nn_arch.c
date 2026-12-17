@@ -3,7 +3,7 @@
 #include "nn_arch.h"
 
 #if defined(__riscv_xxcore)
-nn_target_arch_t NN_ARCH = TARGET_ARCH_VX4A;
+nn_target_arch_t NN_ARCH = TARGET_ARCH_VX4B;
 #else
 nn_target_arch_t NN_ARCH = TARGET_ARCH_XS3A;
 #endif
@@ -14,10 +14,10 @@ static nn_arch_profile_t NN_ARCH_PROFILES[TARGET_ARCH_COUNT] = {
                           VLMUL_SHR_S8_XS3A,
                           VLMUL_SHR_S16_XS3A,
                           VLMUL_SHR_S32},
-    [TARGET_ARCH_VX4A] = {SATURATION_MIN_OFFSET_TWOS_COMPLEMENT,
+    [TARGET_ARCH_VX4B] = {SATURATION_MIN_OFFSET_TWOS_COMPLEMENT,
                           VLMACC_PRODUCT_LSB_DROPS_ONE,
-                          VLMUL_SHR_S8_VX4A,
-                          VLMUL_SHR_S16_VX4A,
+                          VLMUL_SHR_S8_VX4B,
+                          VLMUL_SHR_S16_VX4B,
                           VLMUL_SHR_S32},
 };
 

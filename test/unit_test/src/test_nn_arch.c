@@ -21,7 +21,7 @@ TEST(group_nn_arch, test_saturation_minimum) {
   TEST_ASSERT_EQUAL_INT(-127, (int)vpu_saturate(-200, 8));
   TEST_ASSERT_TRUE(-((1LL << 39) - 1) == vpu_saturate(-(1LL << 40), 40));
 
-  SetNNTargetArch(TARGET_ARCH_VX4A);
+  SetNNTargetArch(TARGET_ARCH_VX4B);
   TEST_ASSERT_EQUAL_INT(-128, (int)vpu_saturate(-200, 8));
   TEST_ASSERT_TRUE(-(1LL << 39) == vpu_saturate(-(1LL << 40), 40));
 

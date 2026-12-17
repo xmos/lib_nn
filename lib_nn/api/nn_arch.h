@@ -12,7 +12,7 @@
 /** @brief Architectures with runtime-selectable VPU behavior. */
 typedef enum {
   TARGET_ARCH_XS3A = 0, ///< XS3A VPU behavior.
-  TARGET_ARCH_VX4A = 1, ///< VX4A VPU behavior.
+  TARGET_ARCH_VX4B = 1, ///< VX4B VPU behavior.
   TARGET_ARCH_COUNT,    ///< Number of supported architecture profiles.
 } nn_target_arch_t;
 
@@ -31,18 +31,18 @@ typedef enum {
 /** @brief Right shifts applied to signed 8-bit VLMUL products. */
 typedef enum {
   VLMUL_SHR_S8_XS3A = 6, ///< XS3A signed 8-bit VLMUL shift.
-  VLMUL_SHR_S8_VX4A = 7, ///< VX4A signed 8-bit VLMUL shift.
+  VLMUL_SHR_S8_VX4B = 7, ///< VX4B signed 8-bit VLMUL shift.
 } nn_vlmul_shr_s8_t;
 
 /** @brief Right shifts applied to signed 16-bit VLMUL products. */
 typedef enum {
   VLMUL_SHR_S16_XS3A = 14, ///< XS3A signed 16-bit VLMUL shift.
-  VLMUL_SHR_S16_VX4A = 15, ///< VX4A signed 16-bit VLMUL shift.
+  VLMUL_SHR_S16_VX4B = 15, ///< VX4B signed 16-bit VLMUL shift.
 } nn_vlmul_shr_s16_t;
 
 /** @brief Temporary compatibility alias for nn_vlmul_shr_s16_t. */
 #define VLMUL_SHR_XS3A VLMUL_SHR_S16_XS3A
-#define VLMUL_SHR_VX4A VLMUL_SHR_S16_VX4A
+#define VLMUL_SHR_VX4B VLMUL_SHR_S16_VX4B
 typedef nn_vlmul_shr_s16_t nn_vlmul_shr_t;
 
 /** @brief Right shifts applied to signed 32-bit VLMUL products. */
